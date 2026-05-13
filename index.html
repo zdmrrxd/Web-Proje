@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoodTune</title>
+
+    <!-- Stil ve Font Kütüphaneleri -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Arka plan yıldız animasyonu için kapsayıcı -->
+<div class="stars"></div>
+
+<header class="hero">
+    <div class="container text-center">
+        <!-- Logo ve Slogan Bölümü -->
+        <h1 class="logo">MoodTune</h1>
+        <p class="subtitle">RUH HALİNE GÖRE MÜZİK · MOOD BASED MUSIC</p>
+
+        <!-- Görsel ekolayzır animasyon alanı -->
+        <div class="equalizer">
+            <span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <h4 class="section-title">// RUH HALİNİ SEÇ</h4>
+
+        <!-- Ruh hali seçim kartlarının bulunduğu alan -->
+        <div class="row g-4 mood-area">
+
+            <!-- Her bir div, farklı bir ruh halini temsil eden tıklanabilir karttır -->
+            <div class="col-6 col-md-3">
+                <div class="mood-card active" data-mood="mutlu">
+                    <div class="emoji">😄</div>
+                    <h5>MUTLU</h5>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="mood-card" data-mood="huzunlu">
+                    <div class="emoji">🥺</div>
+                    <h5>HÜZÜNLÜ</h5>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="mood-card" data-mood="enerjik">
+                    <div class="emoji">⚡</div>
+                    <h5>ENERJİK</h5>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="mood-card" data-mood="romantik">
+                    <div class="emoji">💕</div>
+                    <h5>ROMANTİK</h5>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="mood-card" data-mood="sakin">
+                    <div class="emoji">🌿</div>
+                    <h5>SAKİN</h5>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="mood-card" data-mood="odakli">
+                    <div class="emoji">🎯</div>
+                    <h5>ODAKLI</h5>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="mood-card" data-mood="nostalji">
+                    <div class="emoji">🌙</div>
+                    <h5>NOSTALJİ</h5>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="mood-card" data-mood="guclu">
+                    <div class="emoji">🔥</div>
+                    <h5>GÜÇLÜ</h5>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+    <!-- Filtreleme Seçenekleri: Müzik Türü ve Tempo -->
+    <section class="filters">
+        <div class="filter-box">
+            <h6>◈ MÜZİK TÜRÜ</h6>
+            <!-- Tür filtreleme butonları -->
+            <button class="filter-btn active" data-type="all">Hepsi</button>
+            <button class="filter-btn" data-type="pop">Pop</button>
+            <button class="filter-btn" data-type="rock">Rock</button>
+            <button class="filter-btn" data-type="electronic">Electronic</button>
+            <button class="filter-btn" data-type="hiphop">Hip-Hop</button>
+            <button class="filter-btn" data-type="jazz">Jazz</button>
+            <button class="filter-btn" data-type="klasik">Klasik</button>
+            <button class="filter-btn" data-type="turkce">Türkçe</button>
+        </div>
+
+        <div class="filter-box">
+            <h6>◈ TEMPO</h6>
+            <!-- Tempo (hız) filtreleme butonları -->
+            <button class="tempo-btn active" data-tempo="all">Hepsi</button>
+            <button class="tempo-btn" data-tempo="yavas">Yavaş</button>
+            <button class="tempo-btn" data-tempo="orta">Orta</button>
+            <button class="tempo-btn" data-tempo="hizli">Hızlı</button>
+        </div>
+    </section>
+
+    <!-- Öneri işlemini başlatan ana buton -->
+    <div class="text-center">
+        <button id="suggestBtn" class="suggest-btn">🎵 MÜZİK ÖNER</button>
+    </div>
+
+    <!-- Önerilen şarkıların listelendiği sonuç alanı -->
+    <section class="results">
+        <div class="result-head">
+            <div>
+                <h4>// SENİN İÇİN SEÇTİKLERİMİZ</h4>
+                <!-- Seçilen mod ve şarkı sayısı bilgisi buraya yazılacak -->
+                <span id="resultInfo">😄 Mutlu için 8 şarkı</span>
+            </div>
+
+            <!-- Listeyi yeniden karıştırmak için buton -->
+            <button id="shuffleBtn" class="shuffle-btn">↻ Karıştır</button>
+        </div>
+
+        <!-- JavaScript ile dinamik olarak doldurulacak şarkı listesi -->
+        <div class="row g-4" id="songList"></div>
+    </section>
+
+    <!-- Kullanıcının beğendiği şarkıların tutulacağı favoriler alanı -->
+    <section class="favorites">
+        <h4>// FAVORİLER</h4>
+        <div class="row g-4" id="favoriteList"></div>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 MoodTune | Mood Based Music Recommender</p>
+</footer>
+
+<!-- Gerekli JavaScript kütüphaneleri -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
